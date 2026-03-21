@@ -1,15 +1,84 @@
-:root { --neon: #00ff41; --pink: #ff00ff; --bg: #050505; }
-body { background: var(--bg); color: white; font-family: 'Courier New', monospace; margin: 0; }
-.hidden { display: none !important; }
-.overlay { position: fixed; width: 100%; height: 100vh; background: black; z-index: 1000; display: flex; justify-content: center; align-items: center; text-align: center; }
-.terminal-box { border: 2px solid var(--neon); padding: 40px; box-shadow: 0 0 20px var(--neon); }
-nav { display: flex; justify-content: space-between; padding: 20px; background: #111; border-bottom: 1px solid var(--neon); }
-nav ul { display: flex; list-style: none; gap: 20px; }
-nav a { color: var(--neon); text-decoration: none; font-weight: bold; }
-.container { padding: 50px; text-align: center; }
-.card { border: 1px solid var(--pink); padding: 20px; margin: 10px; display: inline-block; width: 250px; }
-.log-box { background: #1a1a1a; color: red; padding: 20px; text-align: left; margin-bottom: 30px; border-radius: 5px; }
-.btn-glitch { background: transparent; border: 1px solid var(--neon); color: var(--neon); padding: 10px; cursor: pointer; }
-.btn-glitch:hover { background: var(--neon); color: black; }
-#chatbot-container { position: fixed; bottom: 10px; right: 10px; width: 250px; border: 1px solid var(--neon); background: black; display: none; flex-direction: column; }
-#chat-box { height: 150px; overflow-y: auto; padding: 10px; font-size: 0.8rem; }
+:root {
+    --neon-green: #00ff41;
+    --glitch-pink: #ff00ff;
+    --dark-overlay: rgba(0, 0, 0, 0.8); /* Esto hace que el fondo sea oscuro para que se lea el texto */
+}
+
+body {
+    /* FONDO PRINCIPAL (La imagen verde que subiste) */
+    background-image: linear-gradient(var(--dark-overlay), var(--dark-overlay)), 
+                      url('https://as2.ftcdn.net/v2/jpg/02/09/95/42/1000_F_209954204_7iF6V2pADp6WkmvK0pSrhIu9Oq7vVshS.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: 'Courier New', monospace;
+    margin: 0;
+}
+
+/* FONDO ESPECIAL PARA SERVICIOS */
+body.servicios-page {
+    background-image: linear-gradient(var(--dark-overlay), var(--dark-overlay)), 
+                      url('https://wallpapers.com/images/featured/gaming-pc-b8fy95z96v9v6p9e.jpg');
+}
+
+/* FONDO ESPECIAL PARA CONTACTO */
+body.contacto-page {
+    background-image: linear-gradient(var(--dark-overlay), var(--dark-overlay)), 
+                      url('https://img.freepik.com/foto-gratis/fondo-textura-ruido-estatico-tv-analoga-gris_53876-102551.jpg');
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    border-bottom: 2px solid var(--neon-green);
+}
+
+nav a {
+    color: var(--neon-green);
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+.container, .hero {
+    padding: 50px;
+    max-width: 900px;
+    margin: 50px auto;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--neon-green);
+    text-align: center;
+}
+
+.card {
+    background: rgba(0, 255, 65, 0.1);
+    border: 1px solid var(--neon-green);
+    padding: 20px;
+    margin: 10px;
+    display: inline-block;
+    width: 250px;
+}
+
+.btn-glitch {
+    background: transparent;
+    border: 1px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 15px 30px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Estilos del Chatbot */
+#chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 280px;
+    background: black;
+    border: 1px solid var(--neon-green);
+    display: none;
+    flex-direction: column;
+}
